@@ -1,6 +1,16 @@
-import Image1 from "../../assets/certificates/certificate_of_iec.jpg";
-import Image2 from "../../assets/certificates/print_udyam_registration_certificate.jpg";
-import Image3 from "../../assets/certificates/GST_certificate.png";
+import iec from "../../assets/certificates/certificate_of_iec.png";
+import msme from "../../assets/certificates/msme_sync_exim_2026.png";
+import gst from "../../assets/certificates/GST_certificate.png";
+import apeda from "../../assets/certificates/apeda_certificate.png";
+import fssai from "../../assets/certificates/central_fssai.png";
+
+const certificates = [
+  { title: "IEC Certificate", image: iec },
+  { title: "MSME (Udyam) Registration", image: msme },
+  { title: "GST Certificate", image: gst },
+  { title: "APEDA Certificate", image: apeda },
+  { title: "FSSAI Central License", image: fssai },
+];
 
 const Certificates = () => {
   return (
@@ -9,48 +19,26 @@ const Certificates = () => {
         Certificates
       </h2>
 
-      <div className="mt-3 flex flex-col md:flex-row gap-8 items-center md:items-start justify-center">
-        {/* Certificate 1 */}
-        <div className="w-full md:w-1/2 max-w-lg">
-          <h2 className="text-xl font-semibold mb-4 text-center">
-            IEC Certificate
-          </h2>
-          <div className="border rounded-lg overflow-hidden shadow-lg">
-            <img
-              src={Image1}
-              alt="IEC Certificate"
-              className="w-full h-auto object-contain"
-            />
-          </div>
-        </div>
-
-        {/* Certificate 2 */}
-        <div className="w-full md:w-1/2 max-w-lg">
-          <h2 className="text-xl font-semibold mb-4 text-center">
-            Udyam Registration Certificate
-          </h2>
-          <div className="border rounded-lg overflow-hidden shadow-lg">
-            <img
-              src={Image2}
-              alt="Udyam Registration Certificate"
-              className="w-full h-auto object-contain"
-            />
-          </div>
-        </div>
-
-        {/* Certificate 3 */}
-        <div className="w-full md:w-1/2 max-w-lg">
-          <h2 className="text-xl font-semibold mb-4 text-center">
-            GST Certificate
-          </h2>
-          <div className="border rounded-lg overflow-hidden shadow-lg">
-            <img
-              src={Image3}
-              alt="GST Certificate"
-              className="w-full h-auto object-contain"
-            />
-          </div>
-        </div>
+      <div className="mt-3 flex flex-wrap gap-8 justify-center">
+        {certificates.map(({ title, image }) => (
+          <figure
+            key={title}
+            className="w-full max-w-lg md:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)]"
+          >
+            <figcaption className="text-xl font-semibold mb-4 text-center">
+              {title}
+            </figcaption>
+            <a
+              href={image}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open full-size ${title} in a new tab`}
+              className="block border rounded-lg overflow-hidden shadow-lg cursor-zoom-in"
+            >
+              <img src={image} alt={title} className="w-full h-auto" />
+            </a>
+          </figure>
+        ))}
       </div>
     </div>
   );
